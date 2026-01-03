@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Team Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Authentication -->
+  <div id="authSection">
+    <div class="auth-card">
+      <h2>Team Task Manager</h2>
+
+      <div id="signupForm">
+        <h3>Create Account</h3>
+        <input type="text" id="signupName" placeholder="Full Name">
+        <input type="email" id="signupEmail" placeholder="Email">
+        <input type="password" id="signupPass" placeholder="Password">
+        <button onclick="signup()">Sign Up</button>
+        <p>Already have an account? <span class="switch" onclick="showLogin()">Login</span></p>
+      </div>
+
+      <div id="loginForm" style="display:none;">
+        <h3>Login</h3>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p>Don't have an account? <span class="switch" onclick="showSignup()">Sign Up</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="taskSection" style="display:none;">
+    <div class="header">
+      <h2>Welcome, <span id="userName"></span></h2>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="summary-cards">
+      <div class="summary-card total">
+        <h4>Total Tasks</h4>
+        <p id="totalTasks">0</p>
+      </div>
+      <div class="summary-card completed">
+        <h4>Completed</h4>
+        <p id="completedTasks">0</p>
+      </div>
+      <div class="summary-card overdue">
+        <h4>Overdue</h4>
+        <p id="overdueTasks">0</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <select id="filterStatus" onchange="renderTasks()">
+        <option value="All">Filter by Status</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <input type="text" id="filterAssignee" placeholder="Filter by Assignee" oninput="renderTasks()">
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-label">Completion Progress</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="task-form-card">
+      <h3>Add New Task</h3>
+      <form id="taskForm" onsubmit="addTask(event)">
+        <input type="text" id="taskTitle" placeholder="Task Title" required>
+        <input type="text" id="taskAssignee" placeholder="Assign To" required>
+        <input type="date" id="taskDueDate" required>
+        <select id="taskStatus">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button type="submit">Add Task</button>
+      </form>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
